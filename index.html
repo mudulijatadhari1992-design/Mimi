@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUARDIAN_ALLIANCE_FIX</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        #terminal {
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .gold { color: #ffd700; font-weight: bold; }
+        .blue { color: #00e5ff; }
+        .pink { color: #ff00ff; }
+
+        #reveal-area {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            border: 2px solid #ffd700;
+            padding: 20px;
+            margin-top: 20px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .poem {
+            font-style: italic;
+            color: #fff;
+            line-height: 1.8;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 3px solid #00e5ff;
+            padding-left: 15px;
+        }
+
+        #actionBtn {
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 20px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 50px;
+            box-shadow: 0 0 20px #ffd700;
+        }
+
+        .glitch-name {
+            font-size: 28px;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<div id="reveal-area">
+    <div class="glitch-name">PADMANABHA PANDA</div>
+    <div class="blue">THE PEAK OF LOGIC & PROTECTION</div>
+    
+    <div class="poem">
+        Forged like <span class="gold">Steel</span> in a world of mere glass,<br>
+        A tough exterior where only the worthy can pass.<br>
+        He decodes the <span class="gold">Human Mind</span> like complex code,<br>
+        Walking the path where only legends have strode.<br><br>
+        <span class="gold">Science</span> is his heartbeat, <span class="gold">Logic</span> his blade,<br>
+        In the fires of knowledge, his spirit was made.<br>
+        That stoic <span class="gold">Firewall</span> is but a shield for the wise,<br>
+        Hiding a heart where true loyalty lies.
+    </div>
+
+    <h2 class="pink">HAPPY RAKSHA BANDHAN!</h2>
+    <div class="gold">🛡️ ⚛️ 🧠 🏵️</div>
+</div>
+
+<button id="actionBtn">INITIALIZE PROTOCOL</button>
+
+<script>
+    const terminal = document.getElementById('terminal');
+    const revealArea = document.getElementById('reveal-area');
+    const actionBtn = document.getElementById('actionBtn');
+
+    const lines = [
+        ">>> ACCESSING NEURAL NETWORK...",
+        ">>> SCANNING COGNITIVE PATTERNS...",
+        ">>> ANALYZING SCIENCE & LOGIC FREQUENCY...",
+        ">>> TARGET: PADMANABHA PANDA",
+        ">>> STATUS: STOIC GUARDIAN DETECTED",
+        ">>> DECRYPTING PROTECTOR MESSAGE...",
+        ">>> UNLIMITED MOTIVATION ENGAGED!"
+    ];
+
+    async function startSequence() {
+        actionBtn.style.display = 'none';
+        
+        for (let line of lines) {
+            const p = document.createElement('div');
+            p.textContent = line;
+            if (line.includes("TARGET")) p.className = "gold";
+            terminal.appendChild(p);
+            await new Promise(r => setTimeout(r, 600));
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        await new Promise(r => setTimeout(r, 1000));
+        terminal.style.display = 'none';
+        revealArea.style.display = 'block';
+        
+        // Simple sparkle effect
+        setInterval(() => {
+            const s = document.createElement('div');
+            s.style.position = 'fixed';
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = '-10px';
+            s.style.color = '#ffd700';
+            s.innerHTML = '✦';
+            s.style.transition = 'transform 3s linear';
+            document.body.appendChild(s);
+            setTimeout(() => {
+                s.style.transform = `translateY(${window.innerHeight + 20}px)`;
+            }, 100);
+            setTimeout(() => s.remove(), 3100);
+        }, 300);
+    }
+
+    actionBtn.onclick = startSequence;
+</script>
+
+</body>
+</html>
